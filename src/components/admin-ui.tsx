@@ -24,17 +24,60 @@ import type { WeddingContent } from "@/lib/wedding-types";
 export function AdminSectionIntro({
   title,
   description,
+  badge,
   className,
 }: {
   title: string;
   description?: string;
+  badge?: number | string;
   className?: string;
 }) {
   return (
-    <header className={className}>
-      <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h2>
-      {description ? (
-        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted-foreground">{description}</p>
+    <AdminSectionHeader
+      title={title}
+      description={description}
+      badge={badge}
+      className={className}
+    />
+  );
+}
+
+/** Título e descrição empilhados à esquerda; ações alinhadas ao topo à direita. */
+export function AdminSectionHeader({
+  title,
+  description,
+  badge,
+  actions,
+  status,
+  className,
+}: {
+  title: string;
+  description?: string;
+  badge?: number | string;
+  actions?: ReactNode;
+  status?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <header
+      className={`grid w-full grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 ${className ?? ""}`}
+    >
+      <div className="min-w-0 space-y-1.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h2>
+          {badge != null ? (
+            <span className="inline-flex min-w-6 shrink-0 items-center justify-center rounded-full bg-secondary px-2 py-0.5 text-xs font-semibold tabular-nums text-secondary-foreground">
+              {badge}
+            </span>
+          ) : null}
+        </div>
+        {description ? (
+          <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">{description}</p>
+        ) : null}
+        {status}
+      </div>
+      {actions ? (
+        <div className="flex shrink-0 items-center justify-end gap-2 self-start">{actions}</div>
       ) : null}
     </header>
   );

@@ -1,8 +1,8 @@
 import { useCallback, useState, type ReactNode } from "react";
 import { Button } from "@/components/button";
+import { AdminDialogContent } from "@/components/admin-dialog";
 import {
   Dialog,
-  DialogContent,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -65,7 +65,7 @@ export function AdminItemFormModal({
 }) {
   return (
     <Dialog open={open} onOpenChange={(nextOpen) => { if (!nextOpen) onClose(); }}>
-      <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-md border-border bg-admin-surface sm:max-w-md">
+      <AdminDialogContent className="max-h-[90dvh] overflow-y-auto rounded-md border-border bg-admin-surface sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
         </DialogHeader>
@@ -88,7 +88,7 @@ export function AdminItemFormModal({
             {saving ? "Salvando..." : saveLabel}
           </Button>
         </DialogFooter>
-      </DialogContent>
+      </AdminDialogContent>
     </Dialog>
   );
 }

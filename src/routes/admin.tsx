@@ -12,12 +12,14 @@ import {
   Palette,
   Shirt,
   UserCheck,
+  Truck,
   Users,
 } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AdminBottomNav } from "@/components/admin-bottom-nav";
 import { AdminConvidadosPanel } from "@/components/admin-convidados";
 import { AdminSeatingPlanner } from "@/components/admin-seating-planner";
+import { AdminSuppliersPanel } from "@/components/admin-suppliers-panel";
 import { EMPTY_SEATING_PLAN } from "@/lib/seating";
 import { AdminLogoutButton } from "@/components/admin-logout-button";
 import { AdminConfirmDeleteProvider } from "@/components/admin-confirm-delete";
@@ -115,6 +117,7 @@ const sectionIcons: Record<string, typeof LayoutDashboard> = {
   Pessoas: Users,
   Traje: Shirt,
   Convidados: UserCheck,
+  Fornecedores: Truck,
   "Mural e FAQ": MessageSquare,
 };
 
@@ -422,7 +425,14 @@ function AuthenticatedAdmin({
   onLogout: () => Promise<void>;
 }) {
   const { showSuccess, showError } = useAdminFeedback();
-  const { content, stats, messages, rsvpResponses = [], seatingPlan = EMPTY_SEATING_PLAN } = adminData;
+  const {
+    content,
+    stats,
+    messages,
+    rsvpResponses = [],
+    seatingPlan = EMPTY_SEATING_PLAN,
+    suppliers = [],
+  } = adminData;
   const convidadosTab = useRouterState({
     select: (state) => {
       const search = state.location.search as { tab?: string };
@@ -433,6 +443,7 @@ function AuthenticatedAdmin({
   });
   const isDirty = serializeAdminState(draft, content) !== baselineRef.current;
   const showSaveBar = active !== "Visão geral"
+    && active !== "Fornecedores"
     && (active !== "Convidados" || convidadosTab === "configuracoes")
     && (isDirty || saving);
 
@@ -565,8 +576,8 @@ function AuthenticatedAdmin({
   return (
     <AdminConfirmDeleteProvider>
     <div className="min-h-screen overflow-x-hidden bg-admin">
-      <aside className="fixed inset-y-0 left-0 z-50 hidden w-64 border-r border-admin-border bg-admin-sidebar p-4 text-admin-foreground lg:block">
-        <div className="border-b border-admin-border pb-5">
+      <aside className="fixed inset-y-0 left-0 z-[60] hidden w-64 border-r border-white/10 bg-admin-sidebar p-4 text-admin-foreground lg:block">
+        <div className="border-b border-white/10 pb-5">
           <p className="font-couple text-xl sm:text-2xl">{draft.couple}</p>
           <p className="mt-1 text-[10px] uppercase text-admin-muted">Painel administrativo</p>
         </div>
@@ -629,6 +640,18 @@ function AuthenticatedAdmin({
                 await moderateAdminMessage(id, status);
                 await queryClient.invalidateQueries({ queryKey: ["admin-content"] });
                 await queryClient.invalidateQueries({ queryKey: ["wedding-content"] });
+              }}
+            />
+          ) : active === "Fornecedores" ? (
+            <AdminSuppliersPanel
+              sectionTitle={active}
+              sectionDescription={adminSectionDescriptionFromLabel(active)}
+              initialSuppliers={suppliers}
+              onSuppliersChange={(list) => {
+                queryClient.setQueryData(["admin-content"], (old) => {
+                  if (!old || typeof old !== "object") return old;
+                  return { ...old, suppliers: list };
+                });
               }}
             />
           ) : active === "Convidados" ? (

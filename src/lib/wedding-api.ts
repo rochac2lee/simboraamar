@@ -1,4 +1,5 @@
 import type { SeatingPlan } from "@/lib/seating";
+import type { Supplier } from "@/lib/suppliers";
 import type { AdminMessage, AdminRsvpResponse, AdminStats, WeddingContent } from "@/lib/wedding-types";
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
@@ -43,7 +44,15 @@ export function fetchAdminContent() {
     messages: AdminMessage[];
     rsvpResponses: AdminRsvpResponse[];
     seatingPlan: SeatingPlan;
+    suppliers: Supplier[];
   }>("/api/admin/content");
+}
+
+export function saveAdminSuppliers(suppliers: Supplier[]) {
+  return request<{ suppliers: Supplier[] }>("/api/admin/suppliers", {
+    method: "PUT",
+    body: JSON.stringify({ suppliers }),
+  });
 }
 
 export function saveAdminSeatingPlan(seatingPlan: SeatingPlan) {

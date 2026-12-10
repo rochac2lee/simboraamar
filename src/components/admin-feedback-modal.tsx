@@ -1,9 +1,9 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import { AlertCircle, Check } from "lucide-react";
 import { Button } from "@/components/button";
+import { AdminDialogContent } from "@/components/admin-dialog";
 import {
   Dialog,
-  DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
@@ -71,7 +71,7 @@ function AdminFeedbackModal({
 
   return (
     <Dialog open={open} onOpenChange={(nextOpen) => { if (!nextOpen) onClose(); }}>
-      <DialogContent className="max-h-[90dvh] max-w-sm overflow-y-auto rounded-md border-border bg-admin-surface p-6 sm:max-w-sm">
+      <AdminDialogContent className="max-h-[90dvh] max-w-sm overflow-y-auto rounded-md border-border bg-admin-surface p-6 sm:max-w-sm">
         <DialogHeader className="items-center text-center sm:items-center sm:text-center">
           <div
             className={`mx-auto grid h-14 w-14 place-items-center rounded-full ${
@@ -86,7 +86,7 @@ function AdminFeedbackModal({
         <Button type="button" onClick={onClose} className="mt-2 w-full">
           OK
         </Button>
-      </DialogContent>
+      </AdminDialogContent>
     </Dialog>
   );
 }

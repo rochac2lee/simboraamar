@@ -5,6 +5,7 @@ export type AdminSectionSlug =
   | "pessoas"
   | "traje"
   | "convidados"
+  | "fornecedores"
   | "mural";
 
 export const ADMIN_SECTIONS: Array<{
@@ -19,6 +20,7 @@ export const ADMIN_SECTIONS: Array<{
   { slug: "pessoas", label: "Pessoas", description: "Padrinhos, família e cortejo — cada pessoa com foto e papel." },
   { slug: "traje", label: "Traje", description: "Estilo, orientações práticas e referências visuais para os convidados." },
   { slug: "convidados", label: "Convidados", description: "Confirmações de presença, mapa de mesas e configurações do formulário." },
+  { slug: "fornecedores", label: "Fornecedores", description: "Controle de pagamentos e recebimentos dos fornecedores do casamento." },
   { slug: "mural", label: "Mural e FAQ", description: "Perguntas frequentes e moderação de recados dos convidados." },
 ];
 

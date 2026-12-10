@@ -33,6 +33,7 @@ import { Route as ApiAdminScheduleRouteImport } from './routes/api/admin/schedul
 import { Route as ApiAdminSeatingRouteImport } from './routes/api/admin/seating'
 import { Route as ApiAdminSessionRouteImport } from './routes/api/admin/session'
 import { Route as ApiAdminStoryRouteImport } from './routes/api/admin/story'
+import { Route as ApiAdminSuppliersRouteImport } from './routes/api/admin/suppliers'
 import { Route as ApiAdminUploadRouteImport } from './routes/api/admin/upload'
 import { Route as ApiRsvpSubmitRouteImport } from './routes/api/rsvp/submit'
 import { Route as ApiAdminRsvpResponsesIdRouteImport } from './routes/api/admin/rsvp-responses.$id'
@@ -157,6 +158,11 @@ const ApiAdminStoryRoute = ApiAdminStoryRouteImport.update({
   path: '/api/admin/story',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminSuppliersRoute = ApiAdminSuppliersRouteImport.update({
+  id: '/api/admin/suppliers',
+  path: '/api/admin/suppliers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminUploadRoute = ApiAdminUploadRouteImport.update({
   id: '/api/admin/upload',
   path: '/api/admin/upload',
@@ -198,6 +204,7 @@ export interface FileRoutesByFullPath {
   '/api/admin/seating': typeof ApiAdminSeatingRoute
   '/api/admin/session': typeof ApiAdminSessionRoute
   '/api/admin/story': typeof ApiAdminStoryRoute
+  '/api/admin/suppliers': typeof ApiAdminSuppliersRoute
   '/api/admin/upload': typeof ApiAdminUploadRoute
   '/api/rsvp/submit': typeof ApiRsvpSubmitRoute
   '/api/admin/rsvp-responses/$id': typeof ApiAdminRsvpResponsesIdRoute
@@ -226,6 +233,7 @@ export interface FileRoutesByTo {
   '/api/admin/seating': typeof ApiAdminSeatingRoute
   '/api/admin/session': typeof ApiAdminSessionRoute
   '/api/admin/story': typeof ApiAdminStoryRoute
+  '/api/admin/suppliers': typeof ApiAdminSuppliersRoute
   '/api/admin/upload': typeof ApiAdminUploadRoute
   '/api/rsvp/submit': typeof ApiRsvpSubmitRoute
   '/api/admin/rsvp-responses/$id': typeof ApiAdminRsvpResponsesIdRoute
@@ -256,6 +264,7 @@ export interface FileRoutesById {
   '/api/admin/seating': typeof ApiAdminSeatingRoute
   '/api/admin/session': typeof ApiAdminSessionRoute
   '/api/admin/story': typeof ApiAdminStoryRoute
+  '/api/admin/suppliers': typeof ApiAdminSuppliersRoute
   '/api/admin/upload': typeof ApiAdminUploadRoute
   '/api/rsvp/submit': typeof ApiRsvpSubmitRoute
   '/api/admin/rsvp-responses/$id': typeof ApiAdminRsvpResponsesIdRoute
@@ -287,6 +296,7 @@ export interface FileRouteTypes {
     | '/api/admin/seating'
     | '/api/admin/session'
     | '/api/admin/story'
+    | '/api/admin/suppliers'
     | '/api/admin/upload'
     | '/api/rsvp/submit'
     | '/api/admin/rsvp-responses/$id'
@@ -315,6 +325,7 @@ export interface FileRouteTypes {
     | '/api/admin/seating'
     | '/api/admin/session'
     | '/api/admin/story'
+    | '/api/admin/suppliers'
     | '/api/admin/upload'
     | '/api/rsvp/submit'
     | '/api/admin/rsvp-responses/$id'
@@ -344,6 +355,7 @@ export interface FileRouteTypes {
     | '/api/admin/seating'
     | '/api/admin/session'
     | '/api/admin/story'
+    | '/api/admin/suppliers'
     | '/api/admin/upload'
     | '/api/rsvp/submit'
     | '/api/admin/rsvp-responses/$id'
@@ -372,6 +384,7 @@ export interface RootRouteChildren {
   ApiAdminSeatingRoute: typeof ApiAdminSeatingRoute
   ApiAdminSessionRoute: typeof ApiAdminSessionRoute
   ApiAdminStoryRoute: typeof ApiAdminStoryRoute
+  ApiAdminSuppliersRoute: typeof ApiAdminSuppliersRoute
   ApiAdminUploadRoute: typeof ApiAdminUploadRoute
   ApiRsvpSubmitRoute: typeof ApiRsvpSubmitRoute
   ApiAdminRsvpResponsesIdRoute: typeof ApiAdminRsvpResponsesIdRoute
@@ -547,6 +560,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminStoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/suppliers': {
+      id: '/api/admin/suppliers'
+      path: '/api/admin/suppliers'
+      fullPath: '/api/admin/suppliers'
+      preLoaderRoute: typeof ApiAdminSuppliersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/upload': {
       id: '/api/admin/upload'
       path: '/api/admin/upload'
@@ -606,6 +626,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAdminSeatingRoute: ApiAdminSeatingRoute,
   ApiAdminSessionRoute: ApiAdminSessionRoute,
   ApiAdminStoryRoute: ApiAdminStoryRoute,
+  ApiAdminSuppliersRoute: ApiAdminSuppliersRoute,
   ApiAdminUploadRoute: ApiAdminUploadRoute,
   ApiRsvpSubmitRoute: ApiRsvpSubmitRoute,
   ApiAdminRsvpResponsesIdRoute: ApiAdminRsvpResponsesIdRoute,

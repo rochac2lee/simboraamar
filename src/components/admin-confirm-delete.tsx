@@ -1,9 +1,9 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+import { AdminAlertDialogContent } from "@/components/admin-dialog";
 import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
-  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
@@ -63,7 +63,7 @@ export function AdminConfirmDeleteProvider({ children }: { children: ReactNode }
     <AdminConfirmDeleteContext.Provider value={{ confirmDelete }}>
       {children}
       <AlertDialog open={Boolean(pending)} onOpenChange={handleOpenChange}>
-        <AlertDialogContent className="bg-admin-surface">
+        <AdminAlertDialogContent className="bg-admin-surface">
           <AlertDialogHeader>
             <AlertDialogTitle>{pending?.title}</AlertDialogTitle>
             <AlertDialogDescription>{pending?.description}</AlertDialogDescription>
@@ -77,7 +77,7 @@ export function AdminConfirmDeleteProvider({ children }: { children: ReactNode }
               {pending?.confirmLabel}
             </AlertDialogAction>
           </AlertDialogFooter>
-        </AlertDialogContent>
+        </AdminAlertDialogContent>
       </AlertDialog>
     </AdminConfirmDeleteContext.Provider>
   );

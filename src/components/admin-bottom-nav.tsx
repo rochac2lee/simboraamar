@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   LogOut,
   UserCheck,
+  Truck,
   MessageSquare,
   Palette,
   Shirt,
@@ -28,6 +29,7 @@ const moreItems: Array<{ slug: AdminSectionSlug; label: string; icon: LucideIcon
   { slug: "historia", label: "História e galeria", icon: Image },
   { slug: "traje", label: "Traje", icon: Shirt },
   { slug: "convidados", label: "Convidados", icon: UserCheck },
+  { slug: "fornecedores", label: "Fornecedores", icon: Truck },
   { slug: "mural", label: "Mural e FAQ", icon: MessageSquare },
 ];
 
