@@ -479,7 +479,9 @@ export function AdminSuppliersPanel({
             <Button
               variant="destructive"
               onClick={() => {
-                persistSuppliers(suppliers.filter((s) => s.id !== deleting?.id));
+                const id = deleting?.id;
+                if (!id) return;
+                persistSuppliers(suppliers.filter((s) => s.id !== id));
                 setDeleting(null);
               }}
             >
