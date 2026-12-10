@@ -9,6 +9,7 @@ lerna-debug.log*
 
 .env
 tmp/
+backups/
 
 node_modules
 dist
