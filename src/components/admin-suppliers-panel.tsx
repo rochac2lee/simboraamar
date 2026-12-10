@@ -1,8 +1,14 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import { Plus, Search, Truck, SlidersHorizontal, Check, Pencil, Trash2 } from "lucide-react";
+import { Plus, Search, Truck, SlidersHorizontal, Check, MoreVertical, Pencil, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { AdminDialogContent } from "@/components/admin-dialog";
 import {
@@ -399,27 +405,37 @@ export function AdminSuppliersPanel({
                         </button>
                       </td>
                       <td className="px-4 py-5">
-                        <div className="flex gap-1">
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            aria-label={`Editar ${s.name}`}
-                            onClick={() => {
-                              setEditing(s);
-                              setOpen(true);
-                            }}
-                          >
-                            <Pencil />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            aria-label={`Excluir ${s.name}`}
-                            onClick={() => setDeleting(s)}
-                          >
-                            <Trash2 className="text-muted-foreground" />
-                          </Button>
-                        </div>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="text-muted-foreground"
+                              aria-label={`Ações de ${s.name}`}
+                            >
+                              <MoreVertical className="size-5" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="min-w-40 rounded-xl border-border">
+                            <DropdownMenuItem
+                              className="min-h-10 px-3"
+                              onSelect={() => {
+                                setEditing(s);
+                                setOpen(true);
+                              }}
+                            >
+                              <Pencil />
+                              Editar
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              className="min-h-10 px-3 text-destructive focus:text-destructive"
+                              onSelect={() => setDeleting(s)}
+                            >
+                              <Trash2 />
+                              Excluir
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
                       </td>
                     </tr>
                   ))}
