@@ -17,9 +17,14 @@ export const Route = createFileRoute("/api/admin/suppliers")({
         const unauthorized = await requireAdmin(request);
         if (unauthorized) return unauthorized;
         const body = await readJson<{ suppliers?: unknown }>(request);
-        const suppliers = parseSuppliers(body.suppliers) satisfies Supplier[];
+        const raw = body.suppliers;
+        const suppliers = parseSuppliers(raw) satisfies Supplier[];
+        if (Array.isArray(raw) && raw.length > 0 && suppliers.length === 0) {
+          return json({ error: "Lista de fornecedores inválida." }, { status: 400 });
+        }
         await saveSuppliers(suppliers);
-        return json({ suppliers });
+        const saved = await getSuppliers();
+        return json({ suppliers: saved });
       },
     },
   },

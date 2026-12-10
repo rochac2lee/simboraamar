@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Plus, Search, Truck, SlidersHorizontal, Check, Pencil, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -159,7 +159,6 @@ export function AdminSuppliersPanel({
   const [deleting, setDeleting] = useState<Supplier | null>(null);
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("");
-  const skipSaveRef = useRef(false);
   const lastSyncedJsonRef = useRef<string | null>(null);
   const onChangeRef = useRef(onSuppliersChange);
   onChangeRef.current = onSuppliersChange;
@@ -167,37 +166,31 @@ export function AdminSuppliersPanel({
   const showErrorRef = useRef(showError);
   showErrorRef.current = showError;
 
+  const persistSuppliers = useCallback((next: Supplier[]) => {
+    const sanitized = sanitizeSuppliers(next);
+    setSuppliers(sanitized);
+    void saveAdminSuppliers(sanitized)
+      .then(({ suppliers: saved }) => {
+        const list = sanitizeSuppliers(saved);
+        lastSyncedJsonRef.current = JSON.stringify(list);
+        setSuppliers(list);
+        onChangeRef.current?.(list);
+      })
+      .catch((err) => {
+        showErrorRef.current({
+          title: "Não foi possível salvar fornecedores",
+          message: err instanceof Error ? err.message : "Tente novamente.",
+        });
+      });
+  }, []);
+
   useEffect(() => {
     const next = sanitizeSuppliers(initialSuppliers);
     const nextJson = JSON.stringify(next);
     if (nextJson === lastSyncedJsonRef.current) return;
     lastSyncedJsonRef.current = nextJson;
-    skipSaveRef.current = true;
     setSuppliers(next);
   }, [initialSuppliers]);
-
-  useEffect(() => {
-    if (skipSaveRef.current) {
-      skipSaveRef.current = false;
-      return;
-    }
-    const handle = window.setTimeout(() => {
-      void saveAdminSuppliers(suppliers)
-        .then(() => {
-          const savedJson = JSON.stringify(suppliers);
-          lastSyncedJsonRef.current = savedJson;
-          skipSaveRef.current = true;
-          onChangeRef.current?.(suppliers);
-        })
-        .catch((err) => {
-          showErrorRef.current({
-            title: "Não foi possível salvar fornecedores",
-            message: err instanceof Error ? err.message : "Tente novamente.",
-          });
-        });
-    }, 600);
-    return () => window.clearTimeout(handle);
-  }, [suppliers]);
 
   const pending = suppliers.filter((s) => !s.received).length;
   const contractedTotal = suppliers.reduce((sum, s) => sum + s.total, 0);
@@ -209,7 +202,7 @@ export function AdminSuppliersPanel({
   );
 
   const update = (supplier: Supplier, patch: Partial<Supplier>) =>
-    setSuppliers((all) => all.map((s) => (s.id === supplier.id ? { ...s, ...patch } : s)));
+    persistSuppliers(suppliers.map((s) => (s.id === supplier.id ? { ...s, ...patch } : s)));
 
   return (
     <div className="space-y-4 sm:space-y-6">
@@ -459,8 +452,10 @@ export function AdminSuppliersPanel({
               supplier={editing}
               onCancel={() => setOpen(false)}
               onSave={(supplier) => {
-                setSuppliers((all) =>
-                  editing ? all.map((s) => (s.id === supplier.id ? supplier : s)) : [...all, supplier],
+                persistSuppliers(
+                  editing
+                    ? suppliers.map((s) => (s.id === supplier.id ? supplier : s))
+                    : [...suppliers, supplier],
                 );
                 setOpen(false);
               }}
@@ -484,7 +479,7 @@ export function AdminSuppliersPanel({
             <Button
               variant="destructive"
               onClick={() => {
-                setSuppliers((all) => all.filter((s) => s.id !== deleting?.id));
+                persistSuppliers(suppliers.filter((s) => s.id !== deleting?.id));
                 setDeleting(null);
               }}
             >

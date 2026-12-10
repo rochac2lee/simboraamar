@@ -11,5 +11,15 @@ export async function getSuppliers(): Promise<Supplier[]> {
 
 export async function saveSuppliers(suppliers: Supplier[]) {
   const list = sanitizeSuppliers(suppliers);
-  await query("UPDATE wedding_settings SET suppliers = $1::jsonb WHERE id = 1", [JSON.stringify(list)]);
+  if (list.length === 0) {
+    const current = await getSuppliers();
+    if (current.length > 0) return;
+  }
+  const result = await query(
+    "UPDATE wedding_settings SET suppliers = $1::jsonb WHERE id = 1 RETURNING suppliers",
+    [JSON.stringify(list)],
+  );
+  if (!result.rowCount) {
+    throw new Error("Configurações do casamento não encontradas.");
+  }
 }
