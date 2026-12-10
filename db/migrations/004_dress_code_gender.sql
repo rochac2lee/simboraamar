@@ -1,0 +1,3 @@
+ALTER TABLE wedding_settings
+  ADD COLUMN IF NOT EXISTS dress_code_women TEXT NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS dress_code_men TEXT NOT NULL DEFAULT '';

@@ -1,0 +1,7 @@
+services:
+  app:
+    restart: unless-stopped
+    ports: !override
+      - "127.0.0.1:18210:3000"
+  postgres:
+    restart: unless-stopped

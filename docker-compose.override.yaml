@@ -1,0 +1,22 @@
+# Desenvolvimento local com Traefik (proxy externa em /Volumes/Cleber/traefik).
+# docker compose up carrega este arquivo automaticamente.
+
+services:
+  app:
+    ports: !override []
+    networks:
+      - default
+      - proxy
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=proxy
+      - traefik.http.routers.wedding-app.rule=Host(`${WEDDING_DOMAIN:-simboraamar.veloxtech.local}`)
+      - traefik.http.routers.wedding-app.entrypoints=web
+      - traefik.http.routers.wedding-app.service=wedding-app
+      - traefik.http.routers.wedding-app.middlewares=large-body@file
+      - traefik.http.services.wedding-app.loadbalancer.server.port=3000
+
+networks:
+  proxy:
+    name: proxy
+    external: true
