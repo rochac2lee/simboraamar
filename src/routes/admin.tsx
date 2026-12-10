@@ -17,6 +17,8 @@ import {
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AdminBottomNav } from "@/components/admin-bottom-nav";
 import { AdminConvidadosPanel } from "@/components/admin-convidados";
+import { AdminSeatingPlanner } from "@/components/admin-seating-planner";
+import { EMPTY_SEATING_PLAN } from "@/lib/seating";
 import { AdminLogoutButton } from "@/components/admin-logout-button";
 import { AdminConfirmDeleteProvider } from "@/components/admin-confirm-delete";
 import { AdminMediaField } from "@/components/admin-media-field";
@@ -420,11 +422,13 @@ function AuthenticatedAdmin({
   onLogout: () => Promise<void>;
 }) {
   const { showSuccess, showError } = useAdminFeedback();
-  const { content, stats, messages, rsvpResponses = [] } = adminData;
+  const { content, stats, messages, rsvpResponses = [], seatingPlan = EMPTY_SEATING_PLAN } = adminData;
   const convidadosTab = useRouterState({
     select: (state) => {
       const search = state.location.search as { tab?: string };
-      return search.tab === "configuracoes" ? "configuracoes" : "lista";
+      if (search.tab === "configuracoes") return "configuracoes" as const;
+      if (search.tab === "mapa") return "mapa" as const;
+      return "lista" as const;
     },
   });
   const isDirty = serializeAdminState(draft, content) !== baselineRef.current;
@@ -441,8 +445,11 @@ function AuthenticatedAdmin({
     navigate({ to: path });
   }
 
-  function setConvidadosTab(tab: "lista" | "configuracoes") {
-    navigate({ to: "/admin/convidados", search: tab === "configuracoes" ? { tab: "configuracoes" } : {} });
+  function setConvidadosTab(tab: "lista" | "configuracoes" | "mapa") {
+    navigate({
+      to: "/admin/convidados",
+      search: tab === "lista" ? {} : { tab },
+    });
   }
 
   function patchContent(patch: (current: WeddingContent) => WeddingContent) {
@@ -635,13 +642,27 @@ function AuthenticatedAdmin({
                 <AdminTabs
                   tabs={[
                     { id: "lista", label: "Lista" },
+                    { id: "mapa", label: "Mapa de mesas" },
                     { id: "configuracoes", label: "Configurações" },
                   ]}
                   value={convidadosTab}
-                  onChange={(tab) => setConvidadosTab(tab as "lista" | "configuracoes")}
+                  onChange={(tab) => setConvidadosTab(tab as "lista" | "configuracoes" | "mapa")}
                 />
                 <AdminTabPanel hidden={convidadosTab !== "lista"}>
                   <AdminConvidadosPanel responses={rsvpResponses} />
+                </AdminTabPanel>
+                <AdminTabPanel hidden={convidadosTab !== "mapa"}>
+                  <AdminSeatingPlanner
+                    responses={rsvpResponses}
+                    initialPlan={seatingPlan}
+                    coupleLabel={content.settings.couple}
+                    onPlanChange={(plan) => {
+                      queryClient.setQueryData(["admin-content"], (old) => {
+                        if (!old || typeof old !== "object") return old;
+                        return { ...old, seatingPlan: plan };
+                      });
+                    }}
+                  />
                 </AdminTabPanel>
                 <AdminTabPanel hidden={convidadosTab !== "configuracoes"}>
                   <AdminConvidadosSettings

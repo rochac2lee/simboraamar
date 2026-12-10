@@ -3,7 +3,7 @@ WORKDIR /app
 RUN corepack enable
 ENV PNPM_CONFIG_MINIMUM_RELEASE_AGE=0
 COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile --allow-build=esbuild
+RUN pnpm install --frozen-lockfile --allow-build=esbuild --allow-build=core-js
 
 FROM deps AS build
 COPY . .
@@ -15,7 +15,7 @@ ENV NODE_ENV=production
 RUN corepack enable
 ENV PNPM_CONFIG_MINIMUM_RELEASE_AGE=0
 COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile --allow-build=esbuild --prod
+RUN pnpm install --frozen-lockfile --allow-build=esbuild --allow-build=core-js --prod
 COPY --from=build /app/.output ./.output
 COPY --from=build /app/db ./db
 COPY --from=build /app/scripts ./scripts

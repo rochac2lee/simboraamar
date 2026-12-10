@@ -18,7 +18,7 @@ export const ADMIN_SECTIONS: Array<{
   { slug: "historia", label: "História e galeria", description: "Conte a história do casal e monte a galeria de memórias." },
   { slug: "pessoas", label: "Pessoas", description: "Padrinhos, família e cortejo — cada pessoa com foto e papel." },
   { slug: "traje", label: "Traje", description: "Estilo, orientações práticas e referências visuais para os convidados." },
-  { slug: "convidados", label: "Convidados", description: "Veja as confirmações de presença e configure o formulário público." },
+  { slug: "convidados", label: "Convidados", description: "Confirmações de presença, mapa de mesas e configurações do formulário." },
   { slug: "mural", label: "Mural e FAQ", description: "Perguntas frequentes e moderação de recados dos convidados." },
 ];
 

@@ -30,6 +30,7 @@ import { Route as ApiAdminLogoutRouteImport } from './routes/api/admin/logout'
 import { Route as ApiAdminMessagesRouteImport } from './routes/api/admin/messages'
 import { Route as ApiAdminPeopleRouteImport } from './routes/api/admin/people'
 import { Route as ApiAdminScheduleRouteImport } from './routes/api/admin/schedule'
+import { Route as ApiAdminSeatingRouteImport } from './routes/api/admin/seating'
 import { Route as ApiAdminSessionRouteImport } from './routes/api/admin/session'
 import { Route as ApiAdminStoryRouteImport } from './routes/api/admin/story'
 import { Route as ApiAdminUploadRouteImport } from './routes/api/admin/upload'
@@ -141,6 +142,11 @@ const ApiAdminScheduleRoute = ApiAdminScheduleRouteImport.update({
   path: '/api/admin/schedule',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminSeatingRoute = ApiAdminSeatingRouteImport.update({
+  id: '/api/admin/seating',
+  path: '/api/admin/seating',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminSessionRoute = ApiAdminSessionRouteImport.update({
   id: '/api/admin/session',
   path: '/api/admin/session',
@@ -189,6 +195,7 @@ export interface FileRoutesByFullPath {
   '/api/admin/messages': typeof ApiAdminMessagesRoute
   '/api/admin/people': typeof ApiAdminPeopleRoute
   '/api/admin/schedule': typeof ApiAdminScheduleRoute
+  '/api/admin/seating': typeof ApiAdminSeatingRoute
   '/api/admin/session': typeof ApiAdminSessionRoute
   '/api/admin/story': typeof ApiAdminStoryRoute
   '/api/admin/upload': typeof ApiAdminUploadRoute
@@ -216,6 +223,7 @@ export interface FileRoutesByTo {
   '/api/admin/messages': typeof ApiAdminMessagesRoute
   '/api/admin/people': typeof ApiAdminPeopleRoute
   '/api/admin/schedule': typeof ApiAdminScheduleRoute
+  '/api/admin/seating': typeof ApiAdminSeatingRoute
   '/api/admin/session': typeof ApiAdminSessionRoute
   '/api/admin/story': typeof ApiAdminStoryRoute
   '/api/admin/upload': typeof ApiAdminUploadRoute
@@ -245,6 +253,7 @@ export interface FileRoutesById {
   '/api/admin/messages': typeof ApiAdminMessagesRoute
   '/api/admin/people': typeof ApiAdminPeopleRoute
   '/api/admin/schedule': typeof ApiAdminScheduleRoute
+  '/api/admin/seating': typeof ApiAdminSeatingRoute
   '/api/admin/session': typeof ApiAdminSessionRoute
   '/api/admin/story': typeof ApiAdminStoryRoute
   '/api/admin/upload': typeof ApiAdminUploadRoute
@@ -275,6 +284,7 @@ export interface FileRouteTypes {
     | '/api/admin/messages'
     | '/api/admin/people'
     | '/api/admin/schedule'
+    | '/api/admin/seating'
     | '/api/admin/session'
     | '/api/admin/story'
     | '/api/admin/upload'
@@ -302,6 +312,7 @@ export interface FileRouteTypes {
     | '/api/admin/messages'
     | '/api/admin/people'
     | '/api/admin/schedule'
+    | '/api/admin/seating'
     | '/api/admin/session'
     | '/api/admin/story'
     | '/api/admin/upload'
@@ -330,6 +341,7 @@ export interface FileRouteTypes {
     | '/api/admin/messages'
     | '/api/admin/people'
     | '/api/admin/schedule'
+    | '/api/admin/seating'
     | '/api/admin/session'
     | '/api/admin/story'
     | '/api/admin/upload'
@@ -357,6 +369,7 @@ export interface RootRouteChildren {
   ApiAdminMessagesRoute: typeof ApiAdminMessagesRoute
   ApiAdminPeopleRoute: typeof ApiAdminPeopleRoute
   ApiAdminScheduleRoute: typeof ApiAdminScheduleRoute
+  ApiAdminSeatingRoute: typeof ApiAdminSeatingRoute
   ApiAdminSessionRoute: typeof ApiAdminSessionRoute
   ApiAdminStoryRoute: typeof ApiAdminStoryRoute
   ApiAdminUploadRoute: typeof ApiAdminUploadRoute
@@ -513,6 +526,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminScheduleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/seating': {
+      id: '/api/admin/seating'
+      path: '/api/admin/seating'
+      fullPath: '/api/admin/seating'
+      preLoaderRoute: typeof ApiAdminSeatingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/session': {
       id: '/api/admin/session'
       path: '/api/admin/session'
@@ -583,6 +603,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAdminMessagesRoute: ApiAdminMessagesRoute,
   ApiAdminPeopleRoute: ApiAdminPeopleRoute,
   ApiAdminScheduleRoute: ApiAdminScheduleRoute,
+  ApiAdminSeatingRoute: ApiAdminSeatingRoute,
   ApiAdminSessionRoute: ApiAdminSessionRoute,
   ApiAdminStoryRoute: ApiAdminStoryRoute,
   ApiAdminUploadRoute: ApiAdminUploadRoute,

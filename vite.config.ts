@@ -6,6 +6,24 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+const weddingDomain = process.env.WEDDING_DOMAIN?.trim();
+
+/** Hosts permitidos no `vite dev` (Traefik repassa Host diferente de localhost). */
+const devAllowedHosts = [
+  "localhost",
+  "127.0.0.1",
+  "simboraamar.veloxtech.local",
+  ...(weddingDomain && weddingDomain !== "simboraamar.veloxtech.local" ? [weddingDomain] : []),
+];
+
+const traefikHmr = weddingDomain
+  ? {
+      host: weddingDomain,
+      clientPort: 80,
+      protocol: "ws" as const,
+    }
+  : undefined;
+
 export default defineConfig({
   nitro: {
     preset: "node-server",
@@ -14,5 +32,18 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+  },
+  vite: {
+    server: {
+      host: true,
+      allowedHosts: devAllowedHosts,
+      hmr: traefikHmr,
+      watch: process.env.DOCKER === "true"
+        ? { usePolling: true, interval: 300 }
+        : undefined,
+    },
+    preview: {
+      allowedHosts: devAllowedHosts,
+    },
   },
 });

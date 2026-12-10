@@ -1,3 +1,4 @@
+import type { SeatingPlan } from "@/lib/seating";
 import type { AdminMessage, AdminRsvpResponse, AdminStats, WeddingContent } from "@/lib/wedding-types";
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
@@ -36,7 +37,20 @@ export function adminLogout() {
 }
 
 export function fetchAdminContent() {
-  return request<{ content: WeddingContent; stats: AdminStats; messages: AdminMessage[]; rsvpResponses: AdminRsvpResponse[] }>("/api/admin/content");
+  return request<{
+    content: WeddingContent;
+    stats: AdminStats;
+    messages: AdminMessage[];
+    rsvpResponses: AdminRsvpResponse[];
+    seatingPlan: SeatingPlan;
+  }>("/api/admin/content");
+}
+
+export function saveAdminSeatingPlan(seatingPlan: SeatingPlan) {
+  return request<{ seatingPlan: SeatingPlan }>("/api/admin/seating", {
+    method: "PUT",
+    body: JSON.stringify({ seatingPlan }),
+  });
 }
 
 export function saveAdminSettings(settings: Record<string, unknown>) {

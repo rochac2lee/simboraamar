@@ -1,9 +1,24 @@
-# Desenvolvimento local com Traefik (proxy externa em /Volumes/Cleber/traefik).
-# docker compose up carrega este arquivo automaticamente.
+# Desenvolvimento local: Postgres no Docker + app com Vite (hot reload).
+# Não usa a imagem de produção — edite o código e recarregue o browser.
 
 services:
+  postgres:
+    ports:
+      - "127.0.0.1:5434:5432"
+
   app:
-    ports: !override []
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: casamento-yan-e-lee-dev
+    working_dir: /app
+    volumes:
+      - .:/app
+      - wedding_node_modules:/app/node_modules
+    environment:
+      DOCKER: "true"
+    ports: !override
+      - "127.0.0.1:18210:3000"
     networks:
       - default
       - proxy
@@ -20,3 +35,6 @@ networks:
   proxy:
     name: proxy
     external: true
+
+volumes:
+  wedding_node_modules:

@@ -81,6 +81,8 @@
   --color-swatch-3: var(--swatch-3);
   --color-swatch-4: var(--swatch-4);
   --color-swatch-5: var(--swatch-5);
+  --color-seat: var(--seat);
+  --color-table-surface: var(--table-surface);
 }
 
 :root {
@@ -102,6 +104,8 @@
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.83 0.025 85);
+  --seat: oklch(0.96 0.015 95);
+  --table-surface: oklch(0.93 0.025 100);
   --input: oklch(0.8 0.025 85);
   --ring: oklch(0.49 0.065 115);
   --on-image: oklch(0.99 0.005 90);

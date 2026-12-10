@@ -56,14 +56,18 @@ export function parseCookies(header: string | null) {
   return cookies;
 }
 
+function secureCookieSuffix() {
+  const raw = process.env.COOKIE_SECURE?.trim().toLowerCase();
+  if (raw === "1" || raw === "true" || raw === "yes") return "; Secure";
+  return "";
+}
+
 export function sessionCookieHeader(sessionId: string, expiresAt: Date) {
-  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
-  return `${SESSION_COOKIE}=${encodeURIComponent(sessionId)}; Path=/; HttpOnly; SameSite=Lax; Expires=${expiresAt.toUTCString()}${secure}`;
+  return `${SESSION_COOKIE}=${encodeURIComponent(sessionId)}; Path=/; HttpOnly; SameSite=Lax; Expires=${expiresAt.toUTCString()}${secureCookieSuffix()}`;
 }
 
 export function clearSessionCookieHeader() {
-  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
-  return `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure}`;
+  return `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secureCookieSuffix()}`;
 }
 
 export async function requireAdmin(request: Request) {

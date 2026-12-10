@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { requireAdmin } from "@/server/auth";
 import { getAdminMessages, getAdminStats, getWeddingContent, updateSettings } from "@/server/content";
 import { listRsvpResponses } from "@/server/rsvp";
+import { getSeatingPlan } from "@/server/seating";
 import { json, readJson } from "@/server/http";
 
 export const Route = createFileRoute("/api/admin/content")({
@@ -10,13 +11,14 @@ export const Route = createFileRoute("/api/admin/content")({
       GET: async ({ request }) => {
         const unauthorized = await requireAdmin(request);
         if (unauthorized) return unauthorized;
-        const [content, stats, messages, rsvpResponses] = await Promise.all([
+        const [content, stats, messages, rsvpResponses, seatingPlan] = await Promise.all([
           getWeddingContent(true),
           getAdminStats(),
           getAdminMessages(),
           listRsvpResponses(),
+          getSeatingPlan(),
         ]);
-        return json({ content, stats, messages, rsvpResponses });
+        return json({ content, stats, messages, rsvpResponses, seatingPlan });
       },
       PUT: async ({ request }) => {
         const unauthorized = await requireAdmin(request);
