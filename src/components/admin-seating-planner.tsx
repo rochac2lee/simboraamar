@@ -388,6 +388,9 @@ export function AdminSeatingPlanner({
       skipSaveRef.current = false;
       return;
     }
+    if (plan.tables.length === 0 && initialPlan.tables.length > 0) {
+      return;
+    }
     const handle = window.setTimeout(() => {
       setSaving(true);
       void saveAdminSeatingPlan(plan)

@@ -10,5 +10,11 @@ export async function getSeatingPlan(): Promise<SeatingPlan> {
 }
 
 export async function saveSeatingPlan(plan: SeatingPlan) {
+  const current = await getSeatingPlan();
+  const looksLikeEmptyDefault =
+    plan.tables.length === 0 && plan.nextTableId === 1 && current.tables.length > 0;
+  if (looksLikeEmptyDefault) {
+    return;
+  }
   await query("UPDATE wedding_settings SET seating_plan = $1::jsonb WHERE id = 1", [JSON.stringify(plan)]);
 }
