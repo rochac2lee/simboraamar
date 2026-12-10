@@ -377,6 +377,7 @@ export function AdminSeatingPlanner({
   }, [initialPlan, validGuestIds]);
 
   useEffect(() => {
+    skipSaveRef.current = true;
     setPlan((current) => sanitizeSeatingPlan(current, validGuestIds));
   }, [validGuestIds]);
 
